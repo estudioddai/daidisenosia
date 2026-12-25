@@ -355,7 +355,7 @@ function iniciar3D(){
   /* cámara: mira la caja, sube, se asoma y cae adentro */
   const a1=su(tr(s,.02,.2)),a2=su(tr(s,.18,.33)),c=tr(s,.31,1),cae=.32*Math.pow(c,1.9)+.68*(c*c*(1.6-.6*c)),vert=cam.aspect<1;
   const ci=vert?15.5:12.5,cy=mz(mz(vert?5.2:4.3,10.5,a1),9.2,a2)-(9.2+FIN)*cae,cz=mz(mz(ci,8.2,a1),0,a2);
-  cam.position.set(px*1.1*(1-a2)+px*.8*a2-(vert||window.__og?0:4.3)*(1-a1),cy,cz-py*.5*a2);
+  cam.position.set(px*1.1*(1-a2)+px*.8*a2-(vert||window.__og?0:Math.min(4.3,4.8*cam.aspect-2.9))*(1-a1),cy,cz-py*.5*a2);
   cam.rotation.set(mz(mz(vert?-.1:window.__og?-.12:.03,-.86,a1),-PI/2,a2)+py*.03,-px*.05,0);
   const adentro=cy<2.5;
   /* caja */
